@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 中文版 - 免费使用顶级 AI 模型</title>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #20b28c;
+      --green-dark: #17967a;
+      --green-light: #2dd4a8;
+      --bg-deep: #050810;
+      --bg-mid: #0a0e27;
+      --bg-card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255,255,255,0.6);
+      --text-muted: rgba(255,255,255,0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+                   'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-gradient {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(32,178,140,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(10,30,80,0.6) 0%, transparent 60%),
+        linear-gradient(160deg, #0a0e27 0%, #050810 60%, #080d1f 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      animation: floatOrb 12s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #20b28c, transparent);
+      top: -100px; left: -100px;
+      animation-duration: 14s;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #1a4fa0, transparent);
+      bottom: -80px; right: -80px;
+      animation-duration: 10s;
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #20b28c, transparent);
+      top: 50%; right: 10%;
+      animation-duration: 16s;
+      animation-delay: -7s;
+      opacity: 0.12;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(30px, -40px) scale(1.05); }
+      66%       { transform: translate(-20px, 20px) scale(0.97); }
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    nav {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      background: rgba(5,8,16,0.6);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 0 16px rgba(32,178,140,0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-cta {
+      padding: 0.5rem 1.4rem;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-radius: 50px;
+      color: #fff !important;
+      font-weight: 600;
+      font-size: 0.88rem !important;
+      box-shadow: 0 2px 12px rgba(32,178,140,0.35);
+      transition: box-shadow 0.2s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      color: #fff !important;
+      box-shadow: 0 4px 20px rgba(32,178,140,0.55) !important;
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 1rem;
+      background: rgba(32,178,140,0.12);
+      border: 1px solid rgba(32,178,140,0.3);
+      border-radius: 50px;
+      font-size: 0.82rem;
+      color: var(--green-light);
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      background: var(--green-light);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(180deg, #ffffff 0%, #a0b8d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--green-light), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2.2rem;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(32,178,140,0.45);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(32,178,140,0.6);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2.2rem;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,0.2);
+      color: var(--text-primary);
+    }
+
+    .stats {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem 3rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 5rem;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--green-light);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .stat-divider {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 0 2rem 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--green-light);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .model-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.6rem;
+      transition: border-color 0.25s, transform 0.25s, background 0.25s;
+      cursor: default;
+    }
+
+    .model-card:hover {
+      border-color: rgba(32,178,140,0.35);
+      background: rgba(32,178,140,0.06);
+      transform: translateY(-3px);
+    }
+
+    .model-icon { font-size: 1.8rem; line-height: 1; }
+
+    .model-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .model-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .model-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      background: rgba(32,178,140,0.15);
+      color: var(--green-light);
+      border: 1px solid rgba(32,178,140,0.25);
+      font-weight: 500;
+    }
+
+    .model-tag.blue {
+      background: rgba(59,130,246,0.12);
+      color: #7eb8f7;
+      border-color: rgba(59,130,246,0.2);
+    }
+
+    .model-tag.purple {
+      background: rgba(139,92,246,0.12);
+      color: #c4aaff;
+      border-color: rgba(139,92,246,0.2);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(32,178,140,0.25);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon-wrap {
+      width: 44px; height: 44px;
+      background: rgba(32,178,140,0.12);
+      border: 1px solid rgba(32,178,140,0.2);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .cta-banner {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto 5rem;
+      padding: 0 2rem;
+    }
+
+    .cta-banner-inner {
+      background: linear-gradient(135deg, rgba(32,178,140,0.15), rgba(26,159,120,0.08));
+      border: 1px solid rgba(32,178,140,0.25);
+      border-radius: 24px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cta-banner-inner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 300px;
+      background: radial-gradient(ellipse, rgba(32,178,140,0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-banner p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .hero { padding: 4rem 1.25rem 3rem; }
+      .stats { gap: 1.5rem; padding: 1.5rem; }
+      .stat-divider { display: none; }
+      .section { padding: 0 1.25rem 3.5rem; }
+      .cta-banner { padding: 0 1.25rem; margin-bottom: 3.5rem; }
+      footer { flex-direction: column; align-items: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-layer">
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">🤖</div>
+      AI 中文版
+    </a>
+    <ul class="nav-links">
+      <li><a href="#models">支持模型</a></li>
+      <li><a href="#features">功能特性</a></li>
+      <li><a href="#" class="nav-cta">立即体验</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      服务稳定运行中
+    </div>
+    <h1>顶级 AI 模型<br /><span>中文直连访问</span></h1>
+    <p class="hero-sub">
+      免费使用 GPT-4o、Claude 3.5、Gemini 等全球顶级 AI 模型，无需翻墙，国内稳定直连，随时随地开始对话。
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">🚀 立即免费使用</a>
+      <a href="#models" class="btn-secondary">查看支持模型 →</a>
+    </div>
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-num">50万+</div>
+        <div class="stat-label">注册用户</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">1000万+</div>
+        <div class="stat-label">累计对话次数</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">99.9%</div>
+        <div class="stat-label">服务可用率</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">支持模型数量</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="models">
+    <div class="section-label">支持模型</div>
+    <h2 class="section-title">全球顶级 AI 模型，一站直达</h2>
+    <p class="section-desc">无需切换平台，所有主流模型集中在一处，随时按需选用。</p>
+    <div class="models-grid">
+      <div class="model-card">
+        <div class="model-icon">⚡</div>
+        <div class="model-name">GPT-4o</div>
+        <div class="model-desc">OpenAI 最强多模态模型，支持图片、文字、代码</div>
+        <span class="model-tag">推荐</span>
+      </div>
+      <div class="model-card">
+        <div class="model-icon">🧠</div>
+        <div class="model-name">o1 / o3</div>
+        <div class="model-desc">深度推理模型，擅长数学、编程和逻辑分析</div>
+        <span class="model-tag">推理</span>
+      </div>
+      <div class="model-card">
+        <div class="model-icon">🌟</div>
+        <div class="model-name">Claude 3.5</div>
+        <div class="model-desc">Anthropic 旗舰模型，长文本处理能力出色</div>
+        <span class="model-tag blue">写作</span>
+      </div>
+      <div class="model-card">
+        <div class="model-icon">💎</div>
+        <div class="model-name">Gemini Pro</div>
+        <div class="model-desc">Google 最新多模态模型，知识库持续更新</div>
+        <span class="model-tag blue">多模态</span>
+      </div>
+      <div class="model-card">
+        <div class="model-icon">🔮</div>
+        <div class="model-name">GPT-4o mini</div>
+        <div class="model-desc">轻量高速版本，日常问答首选</div>
+        <span class="model-tag purple">快速</span>
+      </div>
+      <div class="model-card">
+        <div class="model-icon">✨</div>
+        <div class="model-name">更多模型</div>
+        <div class="model-desc">持续接入最新模型，保持第一时间可用</div>
+        <span class="model-tag purple">持续更新</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-label">功能特性</div>
+    <h2 class="section-title">为什么选择我们</h2>
+    <p class="section-desc">从访问速度到使用体验，每一个细节都经过打磨。</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🌐</div>
+        <h3>无需翻墙，国内直连</h3>
+        <p>服务器部署在国内，访问速度快，稳定流畅，无需任何代理工具。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">⚡</div>
+        <h3>响应极速</h3>
+        <p>优化的请求链路，平均响应时间低于 1 秒，对话体验丝滑流畅。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🔒</div>
+        <h3>数据安全</h3>
+        <p>全程 HTTPS 加密传输，对话数据不存储、不共享，保护你的隐私。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">💰</div>
+        <h3>免费起步</h3>
+        <p>注册即可免费使用，无需信用卡，轻松体验顶级 AI 模型的能力。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">📱</div>
+        <h3>全端适配</h3>
+        <p>网页端、手机端完美适配，随时随地开启 AI 对话，无缝切换。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">🔄</div>
+        <h3>持续更新</h3>
+        <p>第一时间接入最新模型，功能持续迭代，始终保持领先体验。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <div class="cta-banner-inner">
+      <h2>现在就开始体验 AI 的力量</h2>
+      <p>免费注册，立刻使用 GPT-4o、Claude、Gemini 等顶级模型</p>
+      <a href="#" class="btn-primary" style="font-size:1.05rem; padding: 0.9rem 2.8rem;">🚀 免费开始使用</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-left">
+      <span>🤖</span>
+      <span>Copyright © 2025 AI 中文版. All rights reserved.</span>
+    </div>
+    <div class="footer-links">
+      <a href="#">服务条款</a>
+      <a href="#">隐私政策</a>
+      <a href="#">联系我们</a>
+    </div>
+  </footer>
+
+</body>
+</html>
